@@ -20,11 +20,6 @@ from extract_utils.main import (
     ExtractUtilsModule,
 )
 
-namespace_imports = [
-    'device/xiaomi/miuicamera-sapphire',
-]
-
-
 def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'system' else None
 
@@ -56,7 +51,7 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libgui_shim_miuicamera.so'),
     'system/lib64/libmicampostproc_client.so': blob_fixup()
         .remove_needed('libhidltransport.so'),
-    'system/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
+    'product/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
         .apktool_unpack('patches')
         .patch_dir('patches')
         .call(patch_camera_icon)
@@ -78,11 +73,10 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'miuicamera-sapphire',
+    'camera',
     'xiaomi',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
-    namespace_imports=namespace_imports,
 )
 
 if __name__ == '__main__':

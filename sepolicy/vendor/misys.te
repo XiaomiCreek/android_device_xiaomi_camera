@@ -1,0 +1,3 @@
+type vendor_misys_service, service_manager_type;
+
+allow hal_misys_default vendor_misys_service:service_manager add;

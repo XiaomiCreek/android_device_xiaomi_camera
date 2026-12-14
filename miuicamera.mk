@@ -3,6 +3,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Install the camera app, permissions, shims, and vendor payloads.
+$(call inherit-product, device/xiaomi/camera/device.mk)
+
 # Inherit from the proprietary version
 include vendor/xiaomi/camera/BoardConfigVendor.mk
 
