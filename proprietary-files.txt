@@ -1,4 +1,4 @@
-# All blobs below are extracted from creek OS3.0.302.0.WBOMIXM
+# All blobs below are extracted from creek OS3.0.305.0.WBOMIXM
 
 system_ext/etc/permissions/vendor.xiaomi.hardware.misys-V1.0-java-permission.xml
 system_ext/etc/permissions/vendor.xiaomi.hardware.misys-V2.0-java-permission.xml
