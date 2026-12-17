@@ -6,8 +6,12 @@
 
 import os
 import shutil
+import zipfile
+from typing import Optional
 
+from extract_utils.file import File
 from extract_utils.fixups_blob import (
+    BlobFixupCtx,
     blob_fixup,
     blob_fixups_user_type,
 )
@@ -19,10 +23,48 @@ from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
 )
+from extract_utils.tools import (
+    android_root,
+    java_path,
+)
+from extract_utils.utils import run_cmd
 
 namespace_imports = [
     'device/xiaomi/camera',
 ]
+
+
+def blob_fixup_dex_jar(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    tmp_dir: Optional[str] = None,
+    **kwargs,
+):
+    """Compile a class-only prebuilt JAR into a DEX JAR if classes.dex is missing."""
+    with zipfile.ZipFile(file_path, 'r') as zf:
+        if 'classes.dex' in zf.namelist():
+            return
+
+    assert tmp_dir is not None
+    r8_jar = os.path.join(android_root, 'prebuilts/r8/r8.jar')
+    out_jar = os.path.join(tmp_dir, os.path.basename(file_path))
+    run_cmd(
+        [
+            java_path,
+            '-cp',
+            r8_jar,
+            'com.android.tools.r8.D8',
+            '--release',
+            '--min-api',
+            '35',
+            '--output',
+            out_jar,
+            file_path,
+        ]
+    )
+    shutil.move(out_jar, file_path)
 
 
 def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
@@ -35,6 +77,9 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'system_ext/framework/vendor.xiaomi.hardware.aidlbgservice-V1-java.jar': blob_fixup()
+        .call(blob_fixup_dex_jar)
+        .stripzip(),
     'system_ext/lib64/libcamera_algoup_jni.xiaomi.so': blob_fixup()
         .add_needed('libgui_shim_miuicamera.so')
         .sig_replace('08 AD 40 F9', '08 A9 40 F9'),
