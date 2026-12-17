@@ -7,7 +7,7 @@ system_ext/etc/permissions/vendor.xiaomi.hardware.misys.V3_0-permission.xml
 system_ext/framework/vendor.xiaomi.hardware.aidlbgservice-V1-java.jar
 
 # MIUI Camera
-product/priv-app/MiuiCamera/MiuiCamera.apk;PRESIGNED
+product/priv-app/MiuiCamera/MiuiCamera.apk:system_ext/priv-app/MiuiCamera/MiuiCamera.apk;PRESIGNED
 
 # MIUI Camera Native JNI
 system_ext/lib64/libcamera_algoup_jni.xiaomi.so
