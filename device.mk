@@ -6,11 +6,7 @@
 LOCAL_PATH := device/xiaomi/camera
 
 # Inherit from the proprietary version
-$(call inherit-product, vendor/xiaomi/camera/creek-vendor.mk)
-
-# Package the MIUI Camera MiSys compatibility manifest.
-PRODUCT_PACKAGES += \
-    vendor.xiaomi.hardware.misys.common.manifest
+$(call inherit-product, vendor/xiaomi/camera/camera-vendor.mk)
 
 # Public libraries
 PRODUCT_COPY_FILES += \
