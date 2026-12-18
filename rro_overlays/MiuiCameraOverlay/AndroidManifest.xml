@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.camera.overlay.xiaomi"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <application android:hasCode="false" />
+
+    <!-- Overlay MiuiCamera's obfuscated launcher icon resource (mipmap/dxz) -->
+    <overlay
+        android:isStatic="true"
+        android:priority="100"
+        android:targetPackage="com.android.camera" />
+</manifest>
